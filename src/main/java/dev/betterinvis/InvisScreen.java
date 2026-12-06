@@ -4,6 +4,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 
 public class InvisScreen extends Screen {
@@ -32,6 +33,11 @@ public class InvisScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float d) {
         super.render(g, mx, my, d);
+        if (this.minecraft != null && this.minecraft.player != null) {
+            int px = this.width / 2 + 130;
+            InventoryScreen.renderEntityInInventoryFollowsMouse(g, px, this.height / 2 - 70, px + 90, this.height / 2 + 50, 45, 0.0625f, mx, my, this.minecraft.player);
+            g.drawCenteredString(this.font, "Preview", px + 45, this.height / 2 + 56, 0xFFA0A0A0);
+        }
         g.drawCenteredString(this.font, this.title, this.width / 2, this.height / 2 - 66, 0xFFFFFFFF);
         g.drawCenteredString(this.font, "Shows your skin as a faint see-through ghost (third person / F5)", this.width / 2, this.height / 2 + 66, 0xFFA0A0A0);
     }
