@@ -8,6 +8,7 @@ import java.nio.file.Path;
 
 public class InvisConfig {
     public boolean showMyself = true;     // faint ghost of you when you are invisible
+    public int opacity = 35;              // ghost opacity in percent (vanilla is 15)
     public boolean showOthers = true;     // faint ghost of other invisible players
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("betterinvis.json");
