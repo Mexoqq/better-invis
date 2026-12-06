@@ -1,0 +1,32 @@
+package dev.betterinvis;
+
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+
+public class InvisScreen extends Screen {
+    private final Screen parent;
+    private Button me, others;
+    public InvisScreen(Screen parent) { super(Component.literal("Better Invis")); this.parent = parent; }
+
+    @Override
+    protected void init() {
+        int cx = this.width / 2, y = this.height / 2 - 40;
+        me = addRenderableWidget(Button.builder(Component.literal(""), b -> { InvisConfig.INSTANCE.showMyself = !InvisConfig.INSTANCE.showMyself; refresh(); }).bounds(cx - 110, y, 220, 20).build());
+        others = addRenderableWidget(Button.builder(Component.literal(""), b -> { InvisConfig.INSTANCE.showOthers = !InvisConfig.INSTANCE.showOthers; refresh(); }).bounds(cx - 110, y + 26, 220, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(cx - 110, y + 58, 220, 20).build());
+        refresh();
+    }
+    private void refresh() {
+        me.setMessage(Component.literal("Ghost of myself when invisible: " + (InvisConfig.INSTANCE.showMyself ? "ON" : "OFF")));
+        others.setMessage(Component.literal("Ghost of other invisible players: " + (InvisConfig.INSTANCE.showOthers ? "ON" : "OFF")));
+    }
+    @Override public void onClose() { InvisConfig.save(); this.minecraft.setScreen(parent); }
+    @Override
+    public void render(GuiGraphics g, int mx, int my, float d) {
+        super.render(g, mx, my, d);
+        g.drawCenteredString(this.font, this.title, this.width / 2, this.height / 2 - 66, 0xFFFFFFFF);
+        g.drawCenteredString(this.font, "Shows your skin as a faint see-through ghost (third person / F5)", this.width / 2, this.height / 2 + 50, 0xFFA0A0A0);
+    }
+}
