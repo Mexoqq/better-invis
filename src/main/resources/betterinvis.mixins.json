@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "dev.betterinvis.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["EntityMixin", "GhostAlphaMixin"],
+  "client": ["EntityMixin", "GhostAlphaMixin", "PlayerModelMixin", "ModelPartMixin"],
   "injectors": { "defaultRequire": 0 }
 }

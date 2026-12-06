@@ -22,7 +22,12 @@ public class InvisScreen extends Screen {
             @Override protected void updateMessage() { setMessage(Component.literal("Ghost opacity: " + (5 + (int) Math.round(this.value * 95)) + "%")); }
             @Override protected void applyValue() { InvisConfig.INSTANCE.opacity = 5 + (int) Math.round(this.value * 95); }
         });
-        addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(cx - 110, y + 78, 220, 20).build());
+        addRenderableWidget(new AbstractSliderButton(cx - 110, y + 78, 220, 20, Component.empty(), (InvisConfig.INSTANCE.layerOpacity - 5) / 95.0) {
+            { updateMessage(); }
+            @Override protected void updateMessage() { setMessage(Component.literal("Skin layers opacity: " + (5 + (int) Math.round(this.value * 95)) + "%")); }
+            @Override protected void applyValue() { InvisConfig.INSTANCE.layerOpacity = 5 + (int) Math.round(this.value * 95); }
+        });
+        addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(cx - 110, y + 104, 220, 20).build());
         refresh();
     }
     private void refresh() {
@@ -39,6 +44,6 @@ public class InvisScreen extends Screen {
             g.drawCenteredString(this.font, "Preview", px + 45, this.height / 2 + 56, 0xFFA0A0A0);
         }
         g.drawCenteredString(this.font, this.title, this.width / 2, this.height / 2 - 66, 0xFFFFFFFF);
-        g.drawCenteredString(this.font, "Shows your skin as a faint see-through ghost (third person / F5)", this.width / 2, this.height / 2 + 66, 0xFFA0A0A0);
+        g.drawCenteredString(this.font, "Shows your skin as a faint see-through ghost (third person / F5)", this.width / 2, this.height / 2 + 92, 0xFFA0A0A0);
     }
 }
