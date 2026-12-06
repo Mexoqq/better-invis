@@ -7,7 +7,7 @@
   "authors": ["you"],
   "license": "MIT",
   "environment": "client",
-  "icon": "assets/itemsize/icon.png",
+  "icon": "assets/betterinvis/icon.png",
   "entrypoints": { "client": ["dev.betterinvis.InvisClient"], "modmenu": ["dev.betterinvis.InvisModMenu"] },
   "mixins": ["betterinvis.mixins.json"],
   "depends": { "minecraft": "~1.21.11", "fabricloader": ">=0.18.0", "fabric-api": "*", "java": ">=21" },
